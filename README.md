@@ -12,6 +12,16 @@ CallLogManager is an Android application developed using Kotlin and Android Stud
 - View Missed Calls
 - Manage contact names and phone numbers
 
+## Future Enhancements
+
+- Search functionality
+- Delete call records
+- Room Database integration
+- Call statistics dashboard
+- Favorite contacts
+- Dark mode support
+- Export call logs
+
 ## Tech Stack
 
 - Kotlin
