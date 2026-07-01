@@ -81,6 +81,14 @@
                 android:text="Edit"
                 android:backgroundTint="@color/yellow"
                 android:textColor="#FFFFFF"/>
+            <Button
+                android:id="@+id/btnDelete"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Delete"
+                android:backgroundTint="#E53935"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="8dp"/>
         </LinearLayout>
 
     </LinearLayout>
