@@ -23,16 +23,31 @@ CallLogManager is an Android application developed using **Kotlin** and **Androi
 - 🆔 Generate unique call IDs
 
 ---
-### Home Screen
-Displays the call log with search, edit, save, and delete functionality.
+## 📱 Application Screenshots
 
+### Home Screen
+
+Displays call logs with search, edit, save, and delete functionality.
+
+![Home Screen](screenshots/callview.jpeg)
+
+---
 
 ### Edit Contact
-Allows users to modify contact names and phone numbers.
+
+Users can update the contact name and phone number.
+
+![Edit Contact](screenshots/calledit.jpeg)
+
+---
 
 ### Delete Confirmation
-Confirmation dialog before removing a call log entry.
 
+Confirmation dialog before deleting a call log entry.
+
+![Delete Dialog](screenshots/calldelete.jpeg)
+
+---
 ---
 
 ## 📌 Note
