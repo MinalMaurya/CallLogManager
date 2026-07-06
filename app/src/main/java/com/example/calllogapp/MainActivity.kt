@@ -11,6 +11,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -32,7 +35,7 @@ class MainActivity : AppCompatActivity() {
         adapter = CallLogAdapter(this, callLogsList)
         recyclerView.adapter = adapter
 
-        // SearchView
+        // Search View
         val searchView = findViewById<SearchView>(R.id.searchView)
 
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
@@ -45,9 +48,15 @@ class MainActivity : AppCompatActivity() {
 
                 val filteredList = originalList.filter {
 
-                    it.contactName.contains(newText ?: "", ignoreCase = true) ||
-                            it.phoneNumber.contains(newText ?: "", ignoreCase = true)
+                    it.contactName.contains(
+                        newText ?: "",
+                        ignoreCase = true
+                    ) ||
 
+                            it.phoneNumber.contains(
+                                newText ?: "",
+                                ignoreCase = true
+                            )
                 }
 
                 callLogsList.clear()
@@ -97,6 +106,7 @@ class MainActivity : AppCompatActivity() {
             val numberIndex = it.getColumnIndex(CallLog.Calls.NUMBER)
             val typeIndex = it.getColumnIndex(CallLog.Calls.TYPE)
             val dateIndex = it.getColumnIndex(CallLog.Calls.DATE)
+            val durationIndex = it.getColumnIndex(CallLog.Calls.DURATION)
 
             while (it.moveToNext()) {
 
@@ -107,37 +117,88 @@ class MainActivity : AppCompatActivity() {
                         "Unknown"
 
                 val number =
-                    it.getString(numberIndex) ?: "Unknown"
+                    if (numberIndex != -1)
+                        it.getString(numberIndex) ?: "Unknown"
+                    else
+                        "Unknown"
 
                 val type =
-                    it.getInt(typeIndex)
-
-                val date =
-                    it.getString(dateIndex) ?: "N/A"
+                    if (typeIndex != -1)
+                        it.getInt(typeIndex)
+                    else
+                        0
 
                 val callType = when (type) {
 
-                    CallLog.Calls.INCOMING_TYPE -> "Incoming"
+                    CallLog.Calls.INCOMING_TYPE ->
+                        "📥 Incoming"
 
-                    CallLog.Calls.OUTGOING_TYPE -> "Outgoing"
+                    CallLog.Calls.OUTGOING_TYPE ->
+                        "📤 Outgoing"
 
-                    CallLog.Calls.MISSED_TYPE -> "Missed"
+                    CallLog.Calls.MISSED_TYPE ->
+                        "❌ Missed"
 
-                    else -> "Unknown"
+                    else ->
+                        "Unknown"
                 }
 
+                // Date Formatting
+                val dateMillis =
+                    if (dateIndex != -1)
+                        it.getLong(dateIndex)
+                    else
+                        0L
+
+                val formatter = SimpleDateFormat(
+                    "dd MMM yyyy • hh:mm a",
+                    Locale.getDefault()
+                )
+
+                val date = formatter.format(Date(dateMillis))
+
+                // Duration
+                val durationSeconds =
+                    if (durationIndex != -1)
+                        it.getLong(durationIndex)
+                    else
+                        0L
+
+                val duration = when {
+
+                    durationSeconds <= 0 ->
+                        "Not Available"
+
+                    durationSeconds < 60 ->
+                        "$durationSeconds sec"
+
+                    durationSeconds < 3600 ->
+                        "${durationSeconds / 60} min ${durationSeconds % 60} sec"
+
+                    else ->
+                        "${durationSeconds / 3600} hr ${(durationSeconds % 3600) / 60} min"
+                }
+
+                android.util.Log.d(
+                    "CALL_LOG",
+                    "Name=$name Number=$number Duration=$durationSeconds"
+                )
+
                 val log = CallLogModel(
-                    name,
-                    number,
-                    callType,
-                    date
+                    contactName = name,
+                    phoneNumber = number,
+                    callType = callType,
+                    callDate = date,
+                    duration = duration
                 )
 
                 originalList.add(log)
             }
         }
 
+        callLogsList.clear()
         callLogsList.addAll(originalList)
+
         adapter.notifyDataSetChanged()
     }
 

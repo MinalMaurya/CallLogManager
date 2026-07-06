@@ -109,7 +109,8 @@ class CallLogAdapter(
                     newName,
                     newPhone,
                     log.callType,
-                    log.callDate
+                    log.callDate,
+                    log.duration
                 )
 
                 notifyItemChanged(position)
