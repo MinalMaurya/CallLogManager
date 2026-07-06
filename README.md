@@ -1,6 +1,9 @@
 # 📞 CallLogManager
 
-CallLogManager is an Android application developed using Kotlin and Android Studio. The app allows users to manage call records and view incoming, outgoing, and missed calls.
+**Current Stable Version:** **v1.0.0**
+
+CallLogManager is an Android application developed using **Kotlin** and **Android Studio**. It allows users to view and manage call records using Android's CallLog API through a clean and user-friendly interface.
+
 ---
 
 ## ✨ Features
@@ -13,21 +16,30 @@ CallLogManager is an Android application developed using Kotlin and Android Stud
 - ✏️ Edit contact details
 - 💾 Save contact information
 - 🔍 Search call logs by contact name or phone number
-- 🗑️ Delete call logs with confirmation dialog
+- 🗑️ Delete call logs from the list
+- 📅 Formatted date and time display
+- ⏱️ Call duration support *(device dependent)*
+- 🌙 Basic dark mode support
+- 🆔 Generate unique call IDs
 
 ---
 
-## 🚀 Upcoming Features
+## 📌 Note
 
-- 📅 Formatted date and time display
-- ⏱️ Call duration
+> Call duration depends on Android device and manufacturer restrictions. Some Android devices may not expose call duration information to third-party applications, causing the app to display **"Not Available"**.
+
+---
+
+## 🚀 Planned Features
+
+- 📊 Call Statistics Dashboard
+- 🗂️ Filter by Call Type
+- ⭐ Favorite Contacts
+- 🗄️ Room Database Integration
 - 🎨 Improved Material Design UI
-- 🟢🔵🔴 Colored call type indicators
-- ⭐ Favorite contacts
-- 📊 Call statistics dashboard
-- 🗂️ Room Database integration
-- 🌙 Dark mode support
-- 📄 Export call logs to PDF/CSV
+- 🌙 Complete Dark Mode
+- 📄 Export Call Logs (PDF/CSV)
+- 📈 Call Analytics
 
 ---
 
@@ -41,7 +53,12 @@ CallLogManager is an Android application developed using Kotlin and Android Stud
 
 ---
 
+## 📦 Release
 
-## Author
+**Latest Stable Release:** **v1.0.0**
 
-Minal Maurya
+---
+
+## 👨‍💻 Author
+
+**Minal Maurya**
