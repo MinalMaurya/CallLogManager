@@ -48,7 +48,6 @@ Confirmation dialog before deleting a call log entry.
 ![Delete Dialog](screenshots/calldelete.jpeg)
 
 ---
----
 
 ## 📌 Note
 
